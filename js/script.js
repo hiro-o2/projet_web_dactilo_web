@@ -25,6 +25,7 @@ const dureeMax = Number(temps.textContent) * 1000;
 let debut = 0;
 let chrono;
 let termine = false;
+let erreursCumulees = 0;
 
 // Compare le texte saisi caractère par caractère. Array.from garde les emojis entiers.
 function compter() {
@@ -38,6 +39,10 @@ function compter() {
             lettres[i].className = 'correct';
             corrects++;
         } else {
+            // Compte la faute au moment où cette position devient rouge.
+            if (lettres[i].className !== 'incorrect') {
+                erreursCumulees++;
+            }
             lettres[i].className = 'incorrect';
             erreurs++;
         }
@@ -74,7 +79,7 @@ function afficherScore(duree, score) {
     }
     scoreVitesse.textContent = wpm;
     scorePrecision.textContent = precision;
-    scoreErreurs.textContent = score.erreurs;
+    scoreErreurs.textContent = erreursCumulees;
     return {wpm, precision};
 }
 
@@ -96,7 +101,7 @@ function terminer(duree, score) {
         document.getElementById('enregistrer-bilan').disabled = false;
     }
     document.getElementById('statistiques-finales').textContent =
-        `${bilan.wpm} mots/min · ${bilan.precision} % de précision · Erreurs : ${score.erreurs} · ${duree / 1000} s`;
+        `${bilan.wpm} mots/min · ${bilan.precision} % de précision · Erreurs : ${erreursCumulees} · ${duree / 1000} s`;
     document.getElementById('bilan').showModal();
 }
 

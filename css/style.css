@@ -1,27 +1,46 @@
 /* Palette, surfaces et typographie communes */
+/* Modifie les variables ci-dessous pour changer le thème dans tout le site. */
 :root {
+    /* Indique au navigateur que le site utilise des couleurs claires. */
     color-scheme: light;
+    /* Fond général sous le dégradé. */
     --page: #f5f4fb;
+    /* Fond des cartes et des champs. */
     --surface: #fff;
+    /* Fond doux du texte à recopier, des statistiques et des tableaux. */
     --surface-soft: #f8f7fd;
+    /* Couleur principale du texte. */
     --ink: #211a38;
+    /* Couleur des libellés et des textes secondaires. */
     --muted: #605873;
+    /* Bordures discrètes des cartes, tableaux et séparateurs. */
     --line: #e4dff0;
+    /* Bordure plus marquée des champs de formulaire. */
     --control-line: #a49bb7;
+    /* Couleur principale des boutons, liens et contours de focus. */
     --accent: #5836bd;
+    /* Couleur des boutons principaux au survol. */
     --accent-hover: #47269e;
+    /* Fond clair des éléments mis en évidence, dont le chronomètre. */
     --accent-soft: #eee8ff;
+    /* Texte des lettres correctes et des messages de confirmation. */
     --positive: #176444;
+    /* Texte des lettres fautives et des messages d’erreur. */
     --negative: #a1243e;
+    /* Arrondi commun des cartes et du bilan. */
     --radius: 22px;
+    /* Ombre commune des cartes. */
     --shadow: 0 16px 40px -28px #30205d66, 0 2px 6px #30205d08;
+    /* Police à largeur fixe utilisée pour le jeu et son aperçu. */
     --mono: ui-monospace, "Cascadia Code", "Liberation Mono", monospace;
 }
 
+/* Les bordures et les espacements intérieurs sont inclus dans la largeur et la hauteur. */
 *, *::before, *::after {
     box-sizing: border-box;
 }
 
+/* Fond général, couleur du texte et police par défaut. Le dégradé se règle dans background. */
 body {
     min-height: 100vh;
     margin: 0;
@@ -30,49 +49,59 @@ body {
     font: 1rem/1.6 system-ui, sans-serif;
 }
 
+/* Largeur maximale du site et marges latérales autour du contenu. */
 .app {
     width: min(100% - 3rem, 68rem);
     margin-inline: auto;
 }
 
+/* Espace au-dessus et au-dessous du contenu sous la navigation. */
 main {
     padding-block: clamp(2rem, 6vw, 4.5rem) 4rem;
 }
 
+/* Retire les marges du navigateur pour laisser chaque section gérer ses espacements. */
 h1, h2, p, dl, dd {
     margin: 0;
 }
 
+/* Hauteur de ligne des titres et retour à la ligne des mots longs. */
 h1, h2 {
     line-height: 1.15;
     overflow-wrap: anywhere;
 }
 
+/* Taille du titre principal et espacement entre ses lettres. */
 h1 {
     font-size: clamp(2rem, 4vw, 3rem);
     letter-spacing: -0.045em;
 }
 
+/* Taille et espacement entre les lettres des titres de section. */
 h2 {
     font-size: clamp(1.2rem, 2.5vw, 1.45rem);
     letter-spacing: -0.025em;
 }
 
+/* Couleur des liens et distance entre le texte et son soulignement. */
 a {
     color: var(--accent);
     text-underline-offset: 0.18em;
 }
 
+/* Couleur du texte secondaire, par exemple les aides sous les champs. */
 .muted {
     color: var(--muted);
 }
 
+/* Contour qui indique où se trouve le focus lors de la navigation au clavier. */
 :where(a, button, input, select, textarea, .table-wrap):focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
 
 /* En-tête et navigation */
+/* Aligne le logo et le menu. Ajuste gap et min-height pour espacer ou agrandir l’en-tête. */
 .site-header {
     display: flex;
     align-items: center;
@@ -84,6 +113,7 @@ a {
     border-bottom: 1px solid var(--line);
 }
 
+/* Nom du site et espacement entre le nom et son icône. */
 .brand {
     display: inline-flex;
     align-items: center;
@@ -95,11 +125,13 @@ a {
     text-decoration: none;
 }
 
+/* Teinte et épaisseur du texte qui suit le nom du site. */
 .brand-edition {
     color: var(--muted);
     font-weight: 550;
 }
 
+/* Taille, couleur et coins arrondis du carré derrière l’icône du clavier. */
 .brand-icon {
     display: grid;
     flex: none;
@@ -111,6 +143,7 @@ a {
     color: #fff;
 }
 
+/* Dessine le contour du petit clavier. */
 .brand-icon > span {
     position: relative;
     width: 1.15rem;
@@ -119,6 +152,7 @@ a {
     border-radius: 0.2rem;
 }
 
+/* Prépare les deux éléments dessinant les touches à l’intérieur du clavier. */
 .brand-icon > span::before,
 .brand-icon > span::after {
     position: absolute;
@@ -126,6 +160,7 @@ a {
     background: currentColor;
 }
 
+/* Dessine une touche et en ajoute deux avec box-shadow. */
 .brand-icon > span::before {
     top: 2px;
     left: 3px;
@@ -134,6 +169,7 @@ a {
     box-shadow: 4px 0, 8px 0;
 }
 
+/* Dessine la barre d’espace au bas du clavier. */
 .brand-icon > span::after {
     right: 3px;
     bottom: 2px;
@@ -141,6 +177,7 @@ a {
     height: 1px;
 }
 
+/* Aligne les liens du menu et permet leur passage sur plusieurs lignes. */
 .navigation {
     display: flex;
     align-items: center;
@@ -148,6 +185,7 @@ a {
     gap: 0.25rem;
 }
 
+/* Taille du texte et zone cliquable des liens et boutons du menu. */
 .navigation a,
 .navigation button {
     display: inline-flex;
@@ -161,12 +199,14 @@ a {
     text-decoration: none;
 }
 
+/* Fond et couleur du lien survolé ou de la page active. */
 .navigation a:hover,
 .navigation a[aria-current="page"] {
     background: var(--accent-soft);
     color: var(--accent);
 }
 
+/* Style du lien de compte dans la navigation. */
 .navigation .nav-account {
     background: var(--surface);
     box-shadow: inset 0 0 0 1px var(--line);
@@ -174,6 +214,7 @@ a {
 }
 
 /* Panneaux, boutons et champs */
+/* Style commun des cartes. Modifie padding pour l’espace intérieur et les variables pour les coins ou l’ombre. */
 .panel {
     min-width: 0;
     padding: clamp(1.25rem, 4vw, 2.25rem);
@@ -183,10 +224,12 @@ a {
     box-shadow: var(--shadow);
 }
 
+/* Espace après un titre principal suivi directement d’un paragraphe ou d’un sous-titre. */
 .panel > h1 + :is(p, h2) {
     margin-top: 0.75rem;
 }
 
+/* Disposition du libellé, de son aide et de son champ de saisie. */
 .field {
     display: grid;
     gap: 0.375rem;
@@ -196,14 +239,17 @@ a {
     font-weight: 650;
 }
 
+/* Épaisseur normale du texte d’aide sous le libellé. */
 .field p {
     font-weight: 400;
 }
 
+/* Fait hériter les formulaires de la police du site. */
 input, select, textarea, button {
     font: inherit;
 }
 
+/* Dimensions, bordures et couleurs des champs visibles, des listes et des zones de texte. */
 input:not([type="hidden"]), select, textarea {
     width: 100%;
     min-width: 0;
@@ -217,6 +263,7 @@ input:not([type="hidden"]), select, textarea {
     font-weight: 400;
 }
 
+/* Style de base des boutons. Modifie min-height et padding pour ajuster leur taille. */
 button {
     min-height: 2.875rem;
     padding: 0.55rem 1rem;
@@ -228,10 +275,12 @@ button {
     cursor: pointer;
 }
 
+/* Couleur de fond d’un bouton actif lorsque la souris le survole. */
 button:hover:not(:disabled) {
     background: var(--accent-hover);
 }
 
+/* Apparence d’un bouton indisponible, par exemple avant la fin d’une partie. */
 button:disabled {
     border-color: var(--line);
     background: var(--surface-soft);
@@ -239,17 +288,20 @@ button:disabled {
     cursor: default;
 }
 
+/* Style des actions secondaires, comme le bouton de fermeture du bilan. */
 .button-secondary {
     border-color: var(--line);
     background: var(--surface);
     color: var(--accent);
 }
 
+/* Couleur des boutons secondaires au survol. */
 .button-secondary:hover:not(:disabled) {
     background: var(--accent-soft);
     color: var(--accent);
 }
 
+/* Place le menu de sélection et son bouton côte à côte quand la place le permet. */
 .filter {
     display: flex;
     align-items: end;
@@ -258,11 +310,13 @@ button:disabled {
     margin-block: 1.5rem 0;
 }
 
+/* Largeur de départ et largeur maximale du menu dans un formulaire de filtre. */
 .filter .field {
     flex: 1 1 10rem;
     max-width: 18rem;
 }
 
+/* Espacement et arrondis partagés par les messages et les blocs sans résultat. */
 .message,
 .empty-state {
     margin-block-start: 1.25rem;
@@ -270,17 +324,20 @@ button:disabled {
     border-radius: 0.75rem;
 }
 
+/* Fond et couleur des messages de confirmation. */
 .message {
     background: #eaf6ef;
     color: var(--positive);
     overflow-wrap: anywhere;
 }
 
+/* Fond et couleur des messages d’erreur des formulaires. */
 .message.error {
     background: #fcebf0;
     color: var(--negative);
 }
 
+/* Fond discret et bordure en pointillés pour les listes ou sections vides. */
 .empty-state {
     border: 1px dashed var(--control-line);
     background: var(--surface-soft);
@@ -288,16 +345,19 @@ button:disabled {
 }
 
 /* Accueil et aperçu avant le test */
+/* Espace entre l’introduction de l’accueil et les cartes. */
 .home-intro {
     margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
 }
 
+/* Grand titre d’accueil. Ajuste max-width pour contrôler ses retours à la ligne. */
 .home-intro h1 {
     max-width: 14ch;
     font-size: clamp(2.35rem, 6.6vw, 4.85rem);
     letter-spacing: -0.065em;
 }
 
+/* Largeur, taille et teinte du paragraphe d’introduction. */
 .home-intro p {
     max-width: 42ch;
     margin-top: 1rem;
@@ -305,32 +365,38 @@ button:disabled {
     font-size: clamp(1rem, 1.8vw, 1.2rem);
 }
 
+/* Réduit l’espace sous le titre lorsqu’un exercice est affiché. */
 .home-intro-compact {
     margin-bottom: 1.25rem;
 }
 
+/* Réduit la taille du titre pendant l’exercice et retire sa limite de largeur. */
 .home-intro-compact h1 {
     max-width: none;
     font-size: clamp(2rem, 4vw, 3rem);
     letter-spacing: -0.045em;
 }
 
+/* Deux colonnes sur l’accueil. Change leurs proportions dans grid-template-columns. */
 .home-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
     gap: 1rem;
 }
 
+/* Centre verticalement le contenu de la carte de sélection du niveau. */
 .level-panel {
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
+/* Espace entre le titre de la carte et son texte d’aide. */
 .level-panel h2 + p {
     margin-top: 0.55rem;
 }
 
+/* Dispose le titre et le menu sur une ligne sous l’exercice si la place suffit. */
 .level-panel-compact {
     flex-direction: row;
     align-items: end;
@@ -341,15 +407,18 @@ button:disabled {
     padding-block: 1.125rem;
 }
 
+/* Ajuste la position verticale du titre de la sélection compacte. */
 .level-panel-compact h2 {
     padding-bottom: 0.6rem;
 }
 
+/* Largeur du formulaire compact et retrait de sa marge externe. */
 .level-panel-compact .filter {
     flex: 0 1 25rem;
     margin: 0;
 }
 
+/* Réglages de la carte sombre d’aperçu. Change background pour son fond et son dégradé. */
 .preview {
     display: grid;
     align-content: center;
@@ -363,6 +432,7 @@ button:disabled {
     box-shadow: var(--shadow);
 }
 
+/* Disposition de l’icône et du libellé en haut de la carte d’aperçu. */
 .preview-label {
     display: flex;
     align-items: center;
@@ -372,21 +442,25 @@ button:disabled {
     font-weight: 700;
 }
 
+/* Version plus petite et translucide de l’icône dans la carte d’aperçu. */
 .preview .brand-icon {
     width: 1.9rem;
     height: 1.9rem;
     background: #ffffff20;
 }
 
+/* Taille, hauteur de ligne et police du texte présenté dans l’aperçu. */
 .preview-text {
     font: 600 clamp(1.05rem, 2.35vw, 1.55rem)/1.55 var(--mono);
     overflow-wrap: anywhere;
 }
 
+/* Couleur verte des premiers mots affichés dans l’aperçu. */
 .preview-text > span:first-child {
     color: #a4efd1;
 }
 
+/* Épaisseur, hauteur, couleur et alignement du curseur illustré dans l’aperçu. */
 .preview-caret {
     display: inline-block;
     width: 2px;
@@ -396,12 +470,14 @@ button:disabled {
     vertical-align: -0.17em;
 }
 
+/* Taille et couleur de la phrase qui accompagne l’aperçu. */
 .preview-note {
     color: #e1d7f0;
     font-size: 0.875rem;
 }
 
 /* Exercice, statistiques et bilan */
+/* Positionne le titre et le chronomètre en haut de la carte de jeu. */
 .exercise-heading {
     display: flex;
     align-items: center;
@@ -410,10 +486,12 @@ button:disabled {
     gap: 0.75rem;
 }
 
+/* Espace entre le titre de l’exercice et le nom du niveau. */
 .exercise-heading h2 + p {
     margin-top: 0.3rem;
 }
 
+/* Aspect du badge Temps restant. Modifie background, color et padding pour le personnaliser. */
 .timer {
     display: flex;
     align-items: center;
@@ -426,6 +504,7 @@ button:disabled {
     font-weight: 650;
 }
 
+/* Taille des chiffres du chronomètre. Les chiffres de largeur égale évitent les décalages. */
 .timer strong {
     min-width: 4ch;
     font-size: 1.1rem;
@@ -433,6 +512,7 @@ button:disabled {
     font-variant-numeric: tabular-nums;
 }
 
+/* Texte à recopier. Modifie color pour les lettres neutres, font pour leur taille et padding pour leur cadre. */
 #texte {
     margin-block: 1.1rem 1.25rem;
     padding: clamp(1rem, 3vw, 1.75rem);
@@ -445,28 +525,33 @@ button:disabled {
     overflow-wrap: anywhere;
 }
 
+/* Lettres correctes du jeu. Règle le fond ici et la couleur des lettres avec --positive. */
 .correct {
     background: #e1f4e9;
     color: var(--positive);
 }
 
+/* Lettres fautives du jeu. Règle le fond rouge clair ici, la couleur des lettres avec --negative et le soulignement avec text-decoration. */
 .incorrect {
     background: #fce3e9;
     color: var(--negative);
     text-decoration: underline;
 }
 
+/* Empile la zone de saisie, les statistiques et les boutons. Change gap pour les espacer. */
 .typing-form {
     display: grid;
     justify-items: start;
     gap: 1rem;
 }
 
+/* Étend le champ de saisie et le bloc de statistiques sur toute la largeur du formulaire. */
 .typing-form .field,
 .stats {
     width: 100%;
 }
 
+/* Zone où le joueur tape. Change min-height pour sa hauteur de départ et font-family pour sa police. */
 #saisie {
     resize: vertical;
     min-height: 6rem;
@@ -474,16 +559,19 @@ button:disabled {
     line-height: 1.65;
 }
 
+/* Fond de la zone de saisie une fois la partie terminée. */
 #saisie[readonly] {
     background: var(--surface-soft);
 }
 
+/* Grille des trois compteurs. Modifie gap pour l’espace entre leurs cartes. */
 .stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.65rem;
 }
 
+/* Fond, bordure et espace intérieur de chaque carte de statistiques. */
 .stats > div {
     display: flex;
     flex-direction: column;
@@ -494,6 +582,7 @@ button:disabled {
     background: var(--surface-soft);
 }
 
+/* Couleur et taille des libellés, dont le libellé Erreurs. */
 .stats dt {
     color: var(--muted);
     font-size: 0.8rem;
@@ -501,16 +590,19 @@ button:disabled {
     overflow-wrap: anywhere;
 }
 
+/* Taille et épaisseur des valeurs, dont le nombre d’erreurs. */
 .stats dd {
     font-size: clamp(1.15rem, 3vw, 1.65rem);
     font-variant-numeric: tabular-nums;
     font-weight: 750;
 }
 
+/* Évite qu’un message d’état vide occupe une ligne dans le formulaire. */
 #etat:empty {
     position: absolute;
 }
 
+/* Fenêtre de bilan. Modifie width, padding ou box-shadow pour changer son apparence. */
 dialog {
     width: min(30rem, 100% - 2rem);
     max-height: calc(100% - 2rem);
@@ -522,37 +614,44 @@ dialog {
     box-shadow: 0 18px 60px #211a3855;
 }
 
+/* Teinte et opacité du voile derrière la fenêtre de bilan. */
 dialog::backdrop {
     background: #211a3899;
 }
 
+/* Espace autour du texte récapitulatif du bilan. */
 dialog p {
     margin-block: 0.75rem 1.25rem;
 }
 
+/* Disposition du formulaire qui contient le bouton Fermer. */
 dialog form {
     display: inline-block;
     margin-block-start: 0.5rem;
 }
 
 /* Comptes et tableaux de scores */
+/* Largeur maximale et centrage des cartes de connexion, d’inscription ou de profil. */
 .account {
     max-width: 31rem;
     margin-inline: auto;
 }
 
+/* Espace entre les champs d’un formulaire de compte et distance sous le titre. */
 .form-card {
     display: grid;
     gap: 1rem;
     margin-top: 1.5rem;
 }
 
+/* Espacement, couleur et taille du texte sous un formulaire de compte. */
 .account-link {
     margin-top: 1.25rem;
     color: var(--muted);
     font-size: 0.9rem;
 }
 
+/* Cadre du tableau. overflow-x permet de faire défiler les colonnes sur un écran étroit. */
 .table-wrap {
     margin-top: 1.25rem;
     overflow-x: auto;
@@ -560,6 +659,7 @@ dialog form {
     border-radius: 0.85rem;
 }
 
+/* Largeur et typographie des tableaux. white-space conserve les cellules sur une ligne. */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -568,25 +668,30 @@ table {
     white-space: nowrap;
 }
 
+/* Espace intérieur et alignement des cellules du tableau. */
 th, td {
     padding: 0.75rem 1rem;
     text-align: start;
 }
 
+/* Fond, couleur et taille des en-têtes de colonnes. */
 th {
     background: var(--surface-soft);
     color: var(--muted);
     font-size: 0.825rem;
 }
 
+/* Ligne de séparation entre deux résultats. */
 td {
     border-top: 1px solid var(--line);
 }
 
+/* Fond de la ligne du tableau sous le pointeur. */
 tbody tr:hover {
     background: var(--surface-soft);
 }
 
+/* Style de la pastille qui affiche le rang du joueur. */
 .rank {
     display: inline-grid;
     min-width: 1.9rem;
@@ -598,41 +703,51 @@ tbody tr:hover {
     font-weight: 700;
 }
 
+/* Couleurs de la pastille du premier résultat affiché. */
 tr:first-child .rank {
     background: var(--accent-soft);
     color: var(--accent);
 }
 
 /* Les cartes s’empilent et les tableaux défilent à l’intérieur de leur cadre. */
+/* Premier seuil responsive. Les cartes de l’accueil passent ici sur une seule colonne. */
 @media (max-width: 44rem) {
+    /* Empile les cartes de l’accueil sur les écrans de largeur moyenne ou plus petits. */
     .home-grid {
         grid-template-columns: minmax(0, 1fr);
     }
 }
 
+/* Second seuil responsive. Les règles suivantes s’appliquent aux petits écrans. */
 @media (max-width: 30rem) {
+    /* Réduit les marges latérales pour donner plus de place au contenu. */
     .app {
         width: calc(100% - 2rem);
     }
 
+    /* Réduit la taille et la largeur des liens et boutons dans le menu mobile. */
     .navigation a,
     .navigation button {
         padding-inline: 0.375rem;
         font-size: 0.8125rem;
     }
 
+    /* Permet au menu de sélection de prendre toute la largeur disponible. */
     .filter .field {
         max-width: none;
     }
 
+    /* Étend le bouton de lancement ou de changement de texte sur toute la ligne. */
     .level-panel .filter > button {
         width: 100%;
     }
 
+    /* Resserre les trois compteurs quand l’écran est très étroit. */
     .stats {
         gap: 0.4rem;
     }
 
+    /* Réduit l’espace sur les côtés des cartes de statistiques. */
     .stats > div {
         padding-inline: 0.45rem;
     }
